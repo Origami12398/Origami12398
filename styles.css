@@ -1,0 +1,112 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  --bg: #111827;
+  --panel: #1f2937;
+  --panel-alt: #374151;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #22d3ee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.panel {
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+.setup,
+.player {
+  grid-column: span 2;
+}
+
+.file-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+  background: var(--panel-alt);
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.file-picker input {
+  display: none;
+}
+
+.controls {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  color: #001018;
+  background: var(--accent);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.seek-wrap,
+.volume-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.seek-wrap input,
+.volume-wrap input {
+  flex: 1;
+}
+
+#trackList,
+#lyricsLines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 280px;
+  overflow: auto;
+}
+
+#trackList li {
+  padding: 0.45rem 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#trackList li.active,
+#trackList li:hover {
+  background: var(--panel-alt);
+}
+
+#lyricsLines li {
+  padding: 0.3rem 0;
+  color: var(--muted);
+}
+
+#lyricsLines li.active {
+  color: var(--accent);
+  font-weight: 600;
+}

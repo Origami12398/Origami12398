@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local Music Player</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel setup">
+        <h1>Local Music Player</h1>
+        <p>Load your local files (.flac, .mp3, .wav) and optional synced lyrics (.lrc).</p>
+        <label class="file-picker">
+          <span>Choose files</span>
+          <input id="fileInput" type="file" multiple accept=".flac,.mp3,.wav,.lrc,audio/flac,audio/mpeg,audio/wav,text/plain" />
+        </label>
+        <small>Tip: Select songs and matching .lrc files in one go. Lyrics are matched by filename.</small>
+      </section>
+
+      <section class="panel player">
+        <div class="now-playing">
+          <h2 id="trackTitle">No track loaded</h2>
+          <p id="trackMeta">Load files to begin</p>
+        </div>
+
+        <audio id="audio" preload="metadata"></audio>
+
+        <div class="controls">
+          <button id="prevBtn" type="button">⏮</button>
+          <button id="playPauseBtn" type="button">▶</button>
+          <button id="nextBtn" type="button">⏭</button>
+        </div>
+
+        <div class="seek-wrap">
+          <span id="currentTime">0:00</span>
+          <input id="seekBar" type="range" min="0" max="100" value="0" />
+          <span id="duration">0:00</span>
+        </div>
+
+        <div class="volume-wrap">
+          <label for="volumeBar">Volume</label>
+          <input id="volumeBar" type="range" min="0" max="1" value="1" step="0.01" />
+        </div>
+      </section>
+
+      <section class="panel library">
+        <h3>Library</h3>
+        <ul id="trackList"></ul>
+      </section>
+
+      <section class="panel lyrics">
+        <h3>Lyrics</h3>
+        <p id="lyricsStatus">No lyrics loaded</p>
+        <ul id="lyricsLines"></ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
